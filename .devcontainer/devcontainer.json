@@ -1,0 +1,11 @@
+{
+  "name": "Agent sandbox",
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:4": {}
+  },
+  "forwardPorts": [4000, 5433],
+  "remoteUser": "vscode"
+}

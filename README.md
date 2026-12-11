@@ -9,6 +9,10 @@ Local PostgreSQL and LiteLLM services for experimenting with sandboxed coding ag
 
 If `.env` is missing, copy `.env.example` to `.env` and replace the placeholders. Git ignores it.
 
+## GitHub Codespaces
+
+Create a codespace from this repository using **Code → Codespaces → Create codespace**. 
+
 ## Start the environment
 
 ```sh
