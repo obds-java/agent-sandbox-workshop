@@ -70,7 +70,7 @@ For installation steps beyond apt packages, add an `install.sh` alongside the ma
 
 ## Option B: Use your Dockerfile
 
-1. Create a `Dockerfile` in the workshop directory:
+1. Create the [Dockerfile](Dockerfile) in the workshop directory.
 
 ```dockerfile
 FROM debian:trixie-slim
@@ -78,16 +78,26 @@ FROM debian:trixie-slim
 RUN apt-get update \
     && apt-get install -y --no-install-recommends golang-go \
     && rm -rf /var/lib/apt/lists/*
+
+CMD ["go", "version"]
 ```
 
-2. Build the image and use it as Enclave's base:
+2. Build the image and show that Go is installed:
 
 ```sh
 docker build -t workshop-base:latest .
-enclave shell --base-image workshop-base:latest
+docker run --rm workshop-base:latest
 ```
 
-3. Inside the sandbox, check the tools:
+The container prints `go version ...` and exits.
+
+3. Use the image as Enclave's base with optional features disabled:
+
+```sh
+enclave shell --base-image workshop-base:latest --features none
+```
+
+Inside the sandbox, check Go:
 
 ```sh
 go version
