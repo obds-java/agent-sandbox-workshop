@@ -1,0 +1,18 @@
+schemaVersion: "1"
+kind: mixin
+name: demo-secret
+displayName: Secret injection demo
+description: Show a gateway placeholder for DEMO_SECRET from a host-side secret file.
+defaultEnabled: false
+credentials:
+  sources:
+    demo-secret:
+      env: [DEMO_SECRET]
+      apiKey: false
+network:
+  serviceDomains:
+    secret-demo.invalid: demo-secret
+  serviceAuth:
+    demo-secret:
+      headerName: X-Demo-Secret
+      valueFormat: "%s"

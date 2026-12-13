@@ -146,6 +146,9 @@ git worktree list
 
 The `demo/worktree` branch retains the commit. If Git reports uncommitted changes, review them before removing the worktree.
 
+# 5. Credentials
+
+Can be found in extensions/demo-secret/README.md
 
 # X. Custom tools and images
 
