@@ -150,6 +150,75 @@ The `demo/worktree` branch retains the commit. If Git reports uncommitted change
 
 Can be found in extensions/demo-secret/README.md
 
+# 6. LiteLLM
+
+## Start LiteLLM
+
+```
+docker-compose up
+```
+
+Open the dashboard under `http://localhost:4000/ui/`
+
+## Create a model
+
+Navigate to *Models and Endpoints*. Select the *Add Model* tab.
+
+Select the provider: most likely OpenAI or Anthropic.
+
+Select a specific model that is available in the model provider's API. The UI can be buggy sometimes and the API connections are also not perfect. The wildcard might not work.
+
+Insert the API key.
+
+Click *Test Connect* and *Add Model*.
+
+## Create a temporary API key
+
+Open **Virtual Keys → Create New Key**. Select the model you added, name the key `enclave-demo`, set a short expiration (for example, 15 minutes), and optionally set a $1 budget. Create the key and copy its value.
+
+The API equivalent is `POST /key/generate`. 
+
+## Pass the key to the agent
+
+Run Enclave from a clean Git worktree, such as the one in Exercise 4. The original checkout's `.env` contains the LiteLLM master key and would be visible if that directory were mounted. Do not copy it into the demo worktree.
+
+In the host terminal, paste the temporary key at the hidden-input prompt:
+
+```sh
+printf 'Temporary LiteLLM key: '
+read -rs LITELLM_API_KEY
+printf '\n'
+export LITELLM_API_KEY
+
+enclave shell --tool codex --no-api-key \
+  --bridge-port 4000 --pass-env LITELLM_API_KEY
+```
+
+`--bridge-port 4000` makes the host's LiteLLM reachable at `localhost:4000` inside the sandbox. 
+
+Inside the Enclave shell, launch Codex with a custom provider:
+
+```sh
+codex --model YOUR_MODEL_ALIAS \
+  -c 'model_provider="litellm"' \
+  -c 'model_providers.litellm.name="LiteLLM"' \
+  -c 'model_providers.litellm.base_url="http://localhost:4000/v1"' \
+  -c 'model_providers.litellm.env_key="LITELLM_API_KEY"' \
+  -c 'model_providers.litellm.wire_api="responses"' \
+  -c 'model_providers.litellm.requires_openai_auth=false'
+```
+
+## Show usage and revoke access
+
+Send a short prompt and show its entry under LiteLLM's **Logs/Usage**. Then delete the virtual key in the dashboard and send another prompt to demonstrate revoked access. Expiration also invalidates the key automatically.
+
+After exiting Codex and the Enclave shell, remove the variable from the host terminal:
+
+```sh
+unset LITELLM_API_KEY
+```
+
+
 # X. Custom tools and images
 
 You can add development tools as a custom feature or supply your own Dockerfile. Both examples below install Go using the `golang-go` apt package. Go is absent from Enclave's default environment.
