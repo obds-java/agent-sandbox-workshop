@@ -16,7 +16,14 @@
 
 3. Login through the wizard.
 
-4. Run a test prompt
+4. Run some test prompts
+- Ask it to reach a file outside of the project
+- Ask it to create a file. Check the file on the host machine
+
+5. Create and add a new readonly mount: 
+```
+enclave --add-readonly-dir <demo directory>
+```
 
 # 2. Base image and features
 
