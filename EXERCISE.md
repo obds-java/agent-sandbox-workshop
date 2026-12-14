@@ -2,6 +2,8 @@
 
 ```enclave ps```
 
+```enclave --reset-auth```
+
 ```exit```
 
 # 1. Login
@@ -219,7 +221,30 @@ unset LITELLM_API_KEY
 ```
 
 
-# X. Custom tools and images
+# 7. Create a custom skill
+
+1. On the host, create `workshop-skill/SKILL.md` under Enclave's skills directory:
+
+- macOS: `~/Library/Application Support/org.eclipse.enclave/config/skills/`
+- Linux: `~/.config/enclave/skills/`
+
+2. Add the required metadata and instructions:
+
+```markdown
+---
+name: workshop-skill
+description: Review the current repository for mistakes without changing files.
+---
+
+Analyze the current repo for mistakes.
+List them in your answer without changing anything.
+```
+
+3. Restart Enclave and ask:
+
+> Use the workshop-skill skill.
+
+# +1. Custom tools and images
 
 You can add development tools as a custom feature or supply your own Dockerfile. Both examples below install Go using the `golang-go` apt package. Go is absent from Enclave's default environment.
 
